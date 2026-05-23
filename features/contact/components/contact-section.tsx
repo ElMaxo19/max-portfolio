@@ -1,10 +1,7 @@
-"use client";
-
-import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
-import { sendContactEmail } from "@/app/actions/send-email";
 import { contactData, uiTranslations } from "@/lib/portfolio-data";
+import { ContactMap } from "./contact-map";
+import { ContactInfoCards } from "./contact-info-cards";
+import { ContactForm } from "./contact-form";
 
 interface ContactSectionProps {
   data?: any;
@@ -15,34 +12,6 @@ export function ContactSection({ data, language = "es" }: ContactSectionProps) {
   const contentData = data || contactData[language];
   const t = uiTranslations[language].contact;
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-
-    try {
-      const result = await sendContactEmail(formData);
-
-      if (result.success) {
-        toast.success(t.form.successToast);
-        setFormData({ name: "", email: "", message: "" });
-      } else {
-        toast.error(`Error 500: ${result.error}`);
-      }
-    } catch (error) {
-      toast.error(t.form.errorToast);
-      console.error("Error:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   return (
     <div className="space-y-6 md:space-y-8">
       <div>
@@ -52,149 +21,16 @@ export function ContactSection({ data, language = "es" }: ContactSectionProps) {
         <div className="w-10 h-1 bg-accent rounded-full mb-6" />
       </div>
 
-      <div className="w-full h-64 md:h-80 rounded-xl md:rounded-2xl overflow-hidden border border-border bg-secondary">
-        <iframe
-          src={contentData.mapEmbedUrl}
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          title={t.officeLocation}
-        />
-      </div>
+      <ContactMap mapEmbedUrl={contentData.mapEmbedUrl} title={t.officeLocation} />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
-        <div className="flex items-center gap-3 md:gap-4 p-4 md:p-5 bg-secondary rounded-xl md:rounded-2xl border border-border hover:border-accent transition-colors group">
-          <div className="w-12 h-12 md:w-14 md:h-14 bg-accent/10 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-            <Mail className="w-5 h-5 md:w-6 md:h-6 text-accent" />
-          </div>
-          <div className="min-w-0">
-            <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">
-              {t.email}
-            </h3>
-            <a
-              href={`mailto:${contentData.email}`}
-              className="text-sm md:text-base text-foreground hover:text-accent transition-colors font-medium truncate block"
-            >
-              {contentData.email}
-            </a>
-          </div>
-        </div>
+      <ContactInfoCards
+        email={contentData.email}
+        phone={contentData.phone}
+        location={contentData.location}
+        translations={t}
+      />
 
-        <div className="flex items-center gap-3 md:gap-4 p-4 md:p-5 bg-secondary rounded-xl md:rounded-2xl border border-border hover:border-accent transition-colors group">
-          <div className="w-12 h-12 md:w-14 md:h-14 bg-accent/10 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-            <Phone className="w-5 h-5 md:w-6 md:h-6 text-accent" />
-          </div>
-          <div>
-            <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">
-              {t.phone}
-            </h3>
-            <a
-              href={`tel:${contentData.phone.replace(/\s/g, "")}`}
-              className="text-sm md:text-base text-foreground hover:text-accent transition-colors font-medium"
-            >
-              {contentData.phone}
-            </a>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 md:gap-4 p-4 md:p-5 bg-secondary rounded-xl md:rounded-2xl border border-border hover:border-accent transition-colors group">
-          <div className="w-12 h-12 md:w-14 md:h-14 bg-accent/10 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-            <MapPin className="w-5 h-5 md:w-6 md:h-6 text-accent" />
-          </div>
-          <div>
-            <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">
-              {t.location}
-            </h3>
-            <p className="text-sm md:text-base text-foreground font-medium">
-              {contentData.location}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-5 md:space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-medium text-foreground mb-2"
-            >
-              {t.form.fullName}
-            </label>
-            <input
-              type="text"
-              id="name"
-              value={formData.name}
-              onChange={(e) =>
-                setFormData({ ...formData, name: e.target.value })
-              }
-              className="w-full px-4 md:px-5 py-3 md:py-3.5 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-all text-sm md:text-base"
-              placeholder={t.form.fullNamePlaceholder}
-              required
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-foreground mb-2"
-            >
-              {t.form.emailAddress}
-            </label>
-            <input
-              type="email"
-              id="email"
-              value={formData.email}
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
-              className="w-full px-4 md:px-5 py-3 md:py-3.5 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-all text-sm md:text-base"
-              placeholder={t.form.emailPlaceholder}
-              required
-            />
-          </div>
-        </div>
-
-        <div>
-          <label
-            htmlFor="message"
-            className="block text-sm font-medium text-foreground mb-2"
-          >
-            {t.form.message}
-          </label>
-          <textarea
-            id="message"
-            rows={6}
-            value={formData.message}
-            onChange={(e) =>
-              setFormData({ ...formData, message: e.target.value })
-            }
-            className="w-full px-4 md:px-5 py-3 md:py-3.5 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-all resize-none text-sm md:text-base"
-            placeholder={t.form.messagePlaceholder}
-            required
-          />
-        </div>
-
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="flex items-center justify-center gap-2 w-full md:w-auto px-6 md:px-8 py-3 md:py-3.5 bg-accent text-accent-foreground rounded-xl font-medium hover:shadow-lg hover:shadow-accent/20 hover:-translate-y-0.5 transition-all text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none disabled:hover:translate-y-0"
-        >
-          {isLoading ? (
-            <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              {t.form.sending}
-            </>
-          ) : (
-            <>
-              <Send className="w-4 h-4" />
-              {t.form.send}
-            </>
-          )}
-        </button>
-      </form>
+      <ContactForm translations={t.form} />
     </div>
   );
 }
