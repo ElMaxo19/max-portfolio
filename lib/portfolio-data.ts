@@ -20,7 +20,7 @@ export const profileData = {
     email: "maxgonvene1@gmail.com",
     phone: "+58 412-8583619",
     birthday: "19 de Mayo, 2004",
-    location: "Anaco, Anzoátegui, Venezuela",
+    location: "Anaco, Anzoátegui, VNZLA",
     social: {
       github: "https://github.com/ElMaxo19",
       twitter: "https://x.com/?lang=es",
@@ -287,6 +287,7 @@ export const uiTranslations = {
     },
     about: {
       aboutMe: "About Me",
+      myTechnologies: "My Technologies",
       whatIDo: "What I'm Doing",
     },
     resume: {
@@ -334,6 +335,7 @@ export const uiTranslations = {
     },
     about: {
       aboutMe: "Sobre Mí",
+      myTechnologies: "Mis Tecnologías",
       whatIDo: "Lo Que Hago",
     },
     resume: {

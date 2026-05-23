@@ -1,5 +1,6 @@
 import { PenTool, Code, Gauge, Zap } from "lucide-react";
 import { aboutData, uiTranslations } from "@/lib/portfolio-data";
+import { TechnologyShowcase } from "@/features/about/components/TechnologyCarousel";
 
 const iconMap = {
   Code,
@@ -30,6 +31,14 @@ export function AboutSection({ data, language = "es" }: AboutSectionProps) {
             <p key={index}>{paragraph}</p>
           ))}
         </div>
+      </div>
+
+      {/* Mi Technologies*/}
+      <div>
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+          {t.myTechnologies}
+        </h2>
+        <TechnologyShowcase title="Stack" autoplayDelay={2100} />
       </div>
 
       {/* What I'm Doing */}
