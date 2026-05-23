@@ -26,7 +26,7 @@ export const profileData = {
       twitter: "https://x.com/?lang=es",
       linkedin: "https://www.linkedin.com/",
     },
-  }
+  },
 };
 
 export const aboutData = {
@@ -94,8 +94,8 @@ export const aboutData = {
   },
   es: {
     description: [
-      "Hola, soy Max, estudiante de Ingeniería en Computación en Anaco y desarrollador especializado en desarrollo web con Javascript. Mi enfoque equilibra una gran atención al diseño visual con la capacidad técnica para construir lógica de negocio compleja, asegurando que cada interfaz atractiva se ejecute sobre una arquitectura de software sólida y eficiente.",
-      "Aprovecho la IA como una herramienta de productividad, pero mi trabajo se impulsa por mi propio criterio técnico y un compromiso constante con el perfeccionamiento de mi código. Aporto sólidas habilidades interpersonales al trabajo en equipo, enfocándome en entregar valor real y soluciones de alta calidad mientras evoluciono con cada desafío hacia un rol Fullstack.",
+      "Hola, soy Max, estudiante de Ingeniería Informatica en Anaco y desarrollador especializado en desarrollo web con Javascript. Mi enfoque equilibra una gran atención al diseño visual con la capacidad técnica para construir lógica de negocio compleja, asegurando que cada interfaz atractiva se ejecute sobre una arquitectura de software sólida y eficiente.",
+      "Aprovecho la IA como una herramienta de productividad, pero mi trabajo se impulsa por mi propio criterio técnico y un compromiso constante con el perfeccionamiento de mi código. Aporto sólidas habilidades al trabajo en equipo, me enfoco en entregar valor real y soluciones de alta calidad mientras evoluciono con cada desafío hacia un rol Fullstack.",
     ],
     services: [
       {
@@ -114,7 +114,7 @@ export const aboutData = {
         icon: "Gauge",
         title: "Optimización de Rendimiento",
         description:
-          "Mejora de la velocidad de las aplicaciones, el posicionamiento SEO y la calidad del código para una experiencia de usuario perfecta.",
+          "Mejora de velocidad en las apps, el SEO y la calidad del código para una experiencia de usuario perfecta.",
       },
       {
         icon: "PenTool",
@@ -153,16 +153,18 @@ export const aboutData = {
       { name: "WebSolutions", logo: "/web-agency-logo.jpg" },
       { name: "AppMakers", logo: "/app-development-logo.jpg" },
     ],
-  }
+  },
 };
 
 export const resumeData = {
   en: {
     education: [
       {
-        title: 'University: "UGMA" (Gran Mariscal de Ayacucho), Anaco/Venezuela',
+        title:
+          'University: "UGMA" (Gran Mariscal de Ayacucho), Anaco/Venezuela',
         period: "2024 — 2026",
-        description: "Currently pursuing the 4th semester of Computer Engineering",
+        description:
+          "Currently pursuing the 4th semester of Computer Engineering",
       },
       {
         title: "Self-taught Web Development",
@@ -181,9 +183,11 @@ export const resumeData = {
   es: {
     education: [
       {
-        title: 'Universidad: "UGMA" (Gran Mariscal de Ayacucho), Anaco/Venezuela',
+        title:
+          'Universidad: "UGMA" (Gran Mariscal de Ayacucho), Anaco/Venezuela',
         period: "2024 — 2026",
-        description: "Actualmente cursando el 4° semestre de Ingeniería en Computación",
+        description:
+          "Actualmente cursando el 4° semestre de Ingeniería en Computación",
       },
       {
         title: "Desarrollo Web Autodidacta",
@@ -198,7 +202,7 @@ export const resumeData = {
       { name: "Diseño de Bases de Datos", level: 55 },
       { name: "Diseño Web", level: 70 },
     ],
-  }
+  },
 };
 
 export const portfolioData = {
@@ -230,7 +234,8 @@ export const portfolioData = {
         title: "Plataforma de E-Commerce",
         category: "web development",
         image: "/modern-ecommerce-website.png",
-        description: "Solución de comercio electrónico full-stack con integración de pagos seguros",
+        description:
+          "Solución de comercio electrónico full-stack con integración de pagos seguros",
         tech: ["Next.js", "Node.js", "PostgreSQL"],
         liveUrl: "https://example.com",
         githubUrl: "https://github.com/johndoe/ecommerce",
@@ -239,13 +244,14 @@ export const portfolioData = {
         title: "Panel de Redes Sociales",
         category: "web development",
         image: "/analytics-dashboard.png",
-        description: "Panel de control analítico con visualización avanzada de datos interactivos",
+        description:
+          "Panel de control analítico con visualización avanzada de datos interactivos",
         tech: ["React", "D3.js", "Express"],
         liveUrl: "https://example.com",
         githubUrl: "https://github.com/johndoe/dashboard",
       },
     ],
-  }
+  },
 };
 
 export const contactData = {
@@ -262,7 +268,7 @@ export const contactData = {
     location: "Anaco, Anzoátegui, Venezuela",
     mapEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62973.208646359075!2d-64.50245015262192!3d9.43669452577344!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8dd2a58c7f9cae5d%3A0x2e6a08fe8422fb1f!2sAnaco%206003%2C%20Anzo%C3%A1tegui!5e0!3m2!1ses-419!2sve!4v1778811526708!5m2!1ses-419!2sve",
-  }
+  },
 };
 
 export const uiTranslations = {
@@ -295,6 +301,7 @@ export const uiTranslations = {
     },
     contact: {
       contact: "Contact",
+      officeLocation: "Office Location",
       email: "Email",
       phone: "Phone",
       location: "Location",
@@ -309,8 +316,8 @@ export const uiTranslations = {
         sending: "Sending...",
         successToast: "Message sent successfully!",
         errorToast: "Error sending message. Try again.",
-      }
-    }
+      },
+    },
   },
   es: {
     nav: {
@@ -341,6 +348,7 @@ export const uiTranslations = {
     },
     contact: {
       contact: "Contacto",
+      officeLocation: "Ubicación Geográfica",
       email: "Correo",
       phone: "Teléfono",
       location: "Ubicación",
@@ -355,7 +363,7 @@ export const uiTranslations = {
         sending: "Enviando...",
         successToast: "¡Mensaje enviado exitosamente!",
         errorToast: "Error al enviar el mensaje. Intenta de nuevo.",
-      }
-    }
-  }
+      },
+    },
+  },
 };
