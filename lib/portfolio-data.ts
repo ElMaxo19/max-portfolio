@@ -8,8 +8,8 @@ export const profileData = {
   location: "Anaco, Anzoategui, VNZLA",
   social: {
     github: "https://github.com/ElMaxo19",
-    twitter: "https://twitter.com/johndoe",
-    instagram: "https://instagram.com/johndoe",
+    twitter: "https://x.com/?lang=es",
+    linkedin: "https://www.linkedin.com/",
   },
 };
 
@@ -92,8 +92,8 @@ export const resumeData = {
   ],
 
   skills: [
-    { name: "Frontend Development", level: 95 },
-    { name: "Backend Development", level: 80 },
+    { name: "Frontend Development", level: 88 },
+    { name: "Backend Development", level: 75 },
     { name: "Database Design", level: 55 },
     { name: "Web Design", level: 70 },
   ],

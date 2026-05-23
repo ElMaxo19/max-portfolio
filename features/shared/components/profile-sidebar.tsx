@@ -1,9 +1,9 @@
-import { Mail, Phone, Calendar, MapPin } from 'lucide-react'
-import { Github, Twitter, Instagram } from 'lucide-react'
-import { profileData } from '@/lib/portfolio-data'
+import { Mail, Phone, Calendar, MapPin } from "lucide-react";
+import { Github, Twitter, Linkedin } from "lucide-react";
+import { profileData } from "@/lib/portfolio-data";
 
 interface ProfileSidebarProps {
-  data?: typeof profileData
+  data?: typeof profileData;
 }
 
 export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
@@ -22,7 +22,9 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
           </div>
         </div>
 
-        <h1 className="text-xl md:text-2xl font-bold text-foreground mb-1 text-center">{data.name}</h1>
+        <h1 className="text-xl md:text-2xl font-bold text-foreground mb-1 text-center">
+          {data.name}
+        </h1>
         <p className="text-xs md:text-sm text-muted-foreground bg-secondary px-3 md:px-4 py-1 rounded-lg">
           {data.title}
         </p>
@@ -38,7 +40,9 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
             <Mail className="w-5 h-5 text-accent" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs text-muted-foreground uppercase mb-1">Email</p>
+            <p className="text-xs text-muted-foreground uppercase mb-1">
+              Email
+            </p>
             <a
               href={`mailto:${data.email}`}
               className="text-sm text-foreground hover:text-accent transition-colors break-all"
@@ -53,9 +57,11 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
             <Phone className="w-5 h-5 text-accent" />
           </div>
           <div className="flex-1">
-            <p className="text-xs text-muted-foreground uppercase mb-1">Phone</p>
+            <p className="text-xs text-muted-foreground uppercase mb-1">
+              Phone
+            </p>
             <a
-              href={`tel:${data.phone.replace(/\s/g, '')}`}
+              href={`tel:${data.phone.replace(/\s/g, "")}`}
               className="text-sm text-foreground hover:text-accent transition-colors"
             >
               {data.phone}
@@ -68,7 +74,9 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
             <Calendar className="w-5 h-5 text-accent" />
           </div>
           <div className="flex-1">
-            <p className="text-xs text-muted-foreground uppercase mb-1">Birthday</p>
+            <p className="text-xs text-muted-foreground uppercase mb-1">
+              Birthday
+            </p>
             <p className="text-sm text-foreground">{data.birthday}</p>
           </div>
         </div>
@@ -78,7 +86,9 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
             <MapPin className="w-5 h-5 text-accent" />
           </div>
           <div className="flex-1">
-            <p className="text-xs text-muted-foreground uppercase mb-1">Location</p>
+            <p className="text-xs text-muted-foreground uppercase mb-1">
+              Location
+            </p>
             <p className="text-sm text-foreground">{data.location}</p>
           </div>
         </div>
@@ -105,15 +115,15 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
           <Twitter className="w-5 h-5" />
         </a>
         <a
-          href={data.social.instagram}
+          href={data.social.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           className="w-10 h-10 rounded-lg bg-secondary hover:bg-accent hover:text-accent-foreground transition-colors flex items-center justify-center"
           aria-label="Instagram"
         >
-          <Instagram className="w-5 h-5" />
+          <Linkedin className="w-5 h-5" />
         </a>
       </div>
     </aside>
-  )
+  );
 }
