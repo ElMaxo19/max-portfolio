@@ -187,7 +187,7 @@ export const resumeData = {
           'Universidad: "UGMA" (Gran Mariscal de Ayacucho), Anaco/Venezuela',
         period: "2024 — 2026",
         description:
-          "Actualmente cursando el 4° semestre de Ingeniería en Computación",
+          "Actualmente cursando el 4to semestre de Ingeniería Informática",
       },
       {
         title: "Desarrollo Web Autodidacta",
@@ -334,7 +334,7 @@ export const uiTranslations = {
     },
     about: {
       aboutMe: "Sobre Mí",
-      whatIDo: "¿Qué estoy haciendo?",
+      whatIDo: "Lo Que Hago",
     },
     resume: {
       resume: "Trayectoria",
@@ -354,10 +354,10 @@ export const uiTranslations = {
       location: "Ubicación",
       form: {
         fullName: "Nombre Completo",
-        fullNamePlaceholder: "Juan Pérez",
-        emailAddress: "Dirección de Correo",
-        emailPlaceholder: "juan@example.com",
-        message: "Escríbeme un mensaje",
+        fullNamePlaceholder: "John Doe",
+        emailAddress: "Correo Electronico",
+        emailPlaceholder: "john@example.com",
+        message: "Escríbeme",
         messagePlaceholder: "Escribe tu mensaje aquí...",
         send: "Enviar Mensaje",
         sending: "Enviando...",

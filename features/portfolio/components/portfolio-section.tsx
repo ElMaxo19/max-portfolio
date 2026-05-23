@@ -1,24 +1,31 @@
-import { useState } from 'react'
-import { ExternalLink, Eye } from 'lucide-react'
-import { portfolioData, uiTranslations } from '@/lib/portfolio-data'
+import { useState } from "react";
+import { ExternalLink, Eye } from "lucide-react";
+import { portfolioData, uiTranslations } from "@/lib/portfolio-data";
 
 interface PortfolioSectionProps {
-  data?: any
-  language?: 'es' | 'en'
+  data?: any;
+  language?: "es" | "en";
 }
 
-export function PortfolioSection({ data, language = 'es' }: PortfolioSectionProps) {
-  const contentData = data || portfolioData[language]
-  const t = uiTranslations[language].portfolio
-  const [activeFilter, setActiveFilter] = useState('all')
+export function PortfolioSection({
+  data,
+  language = "es",
+}: PortfolioSectionProps) {
+  const contentData = data || portfolioData[language];
+  const t = uiTranslations[language].portfolio;
+  const [activeFilter, setActiveFilter] = useState("all");
 
   const filteredProjects =
-    activeFilter === 'all' ? contentData.projects : contentData.projects.filter((p: any) => p.category === activeFilter)
+    activeFilter === "all"
+      ? contentData.projects
+      : contentData.projects.filter((p: any) => p.category === activeFilter);
 
   return (
     <div className="space-y-6 md:space-y-8">
       <div>
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">{t.portfolio}</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+          {t.portfolio}
+        </h2>
         <div className="w-10 h-1 bg-accent rounded-full mb-6" />
       </div>
 
@@ -35,7 +42,7 @@ export function PortfolioSection({ data, language = 'es' }: PortfolioSectionProp
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
             </div>
-            
+
             <div className="absolute inset-0 bg-linear-to-t from-background via-background/90 to-background/20 opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-4 md:p-6">
               <h3 className="text-lg md:text-xl font-bold text-foreground mb-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                 {project.title}
@@ -67,5 +74,5 @@ export function PortfolioSection({ data, language = 'es' }: PortfolioSectionProp
         ))}
       </div>
     </div>
-  )
+  );
 }
