@@ -20,15 +20,19 @@ export default function Home() {
   const [language, setLanguage] = useState<"es" | "en">("es");
 
   useEffect(() => {
-    // Initial load from localStorage
-    const savedLanguage = localStorage.getItem("language") as "es" | "en" | null;
+    const savedLanguage = localStorage.getItem("language") as
+      | "es"
+      | "en"
+      | null;
     if (savedLanguage) {
       setLanguage(savedLanguage);
     }
 
-    // Listener for language changes from LanguageToggle
     const handleLanguageChange = () => {
-      const currentLanguage = localStorage.getItem("language") as "es" | "en" | null;
+      const currentLanguage = localStorage.getItem("language") as
+        | "es"
+        | "en"
+        | null;
       if (currentLanguage) {
         setLanguage(currentLanguage);
       }

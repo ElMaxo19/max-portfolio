@@ -9,7 +9,6 @@ export const profileData = {
     location: "Anaco, Anzoategui, VNZLA",
     social: {
       github: "https://github.com/ElMaxo19",
-      twitter: "https://x.com/?lang=es",
       linkedin: "https://www.linkedin.com/",
     },
   },
@@ -23,7 +22,6 @@ export const profileData = {
     location: "Anaco, Anzoátegui, VNZLA",
     social: {
       github: "https://github.com/ElMaxo19",
-      twitter: "https://x.com/?lang=es",
       linkedin: "https://www.linkedin.com/",
     },
   },

@@ -17,11 +17,11 @@ export function ProfileSidebar({ data, language = "es" }: ProfileSidebarProps) {
       <div className="flex flex-col items-center">
         <div className="relative w-24 h-24 md:w-32 md:h-32 mb-4 md:mb-6">
           <div className="absolute inset-0 rounded-3xl bg-linear-to-br from-accent/20 via-accent/5 to-transparent animate-pulse-slow" />
-          <div className="absolute inset-[2px] rounded-3xl bg-secondary overflow-hidden">
+          <div className="absolute inset-[2px] rounded-3xl bg-secundary overflow-hidden">
             <img
               src={sidebarData.avatar || "/placeholder.svg"}
               alt={sidebarData.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover rounded-3xl"
             />
           </div>
         </div>
@@ -115,15 +115,6 @@ export function ProfileSidebar({ data, language = "es" }: ProfileSidebarProps) {
           rel="noopener noreferrer"
           className="w-10 h-10 rounded-lg bg-secondary hover:bg-accent hover:text-accent-foreground transition-colors flex items-center justify-center"
           aria-label="Twitter"
-        >
-          <Twitter className="w-5 h-5" />
-        </a>
-        <a
-          href={sidebarData.social.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-10 h-10 rounded-lg bg-secondary hover:bg-accent hover:text-accent-foreground transition-colors flex items-center justify-center"
-          aria-label="Instagram"
         >
           <Linkedin className="w-5 h-5" />
         </a>
