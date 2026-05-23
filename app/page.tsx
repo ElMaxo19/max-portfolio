@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ProfileSidebar, ThemeToggle } from "@/features/shared";
+import { ProfileSidebar, ThemeToggle, LanguageToggle } from "@/features/shared";
 import { AboutSection } from "@/features/about";
 import { ResumeSection } from "@/features/resume";
 import { PortfolioSection } from "@/features/portfolio";
@@ -19,7 +19,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background p-3 sm:p-4 md:p-6 lg:p-12">
-      <div className="fixed top-4 right-4 md:top-6 md:right-6 z-50">
+      <div className="fixed top-4 right-4 md:top-6 md:right-6 z-50 flex gap-2">
+        <LanguageToggle />
         <ThemeToggle />
       </div>
 
