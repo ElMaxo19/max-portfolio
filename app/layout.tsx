@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/features/shared";
+import { LanguageProvider } from "@/features/shared/providers/language-provider";
 import "./globals.css";
 
 const poppins = Poppins({

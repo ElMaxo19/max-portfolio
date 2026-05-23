@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useLanguage } from "@/hooks/use-language";
+import { useLanguage } from "@/features/shared/providers/language-provider";
 import { ProfileSidebar, ControlsBar } from "@/features/shared";
 import { AboutSection } from "@/features/about";
 import { ResumeSection } from "@/features/resume";
