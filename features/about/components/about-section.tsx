@@ -1,5 +1,5 @@
 import { PenTool, Code, Gauge, Zap } from "lucide-react";
-import { aboutData } from "@/lib/portfolio-data";
+import { aboutData, uiTranslations } from "@/lib/portfolio-data";
 
 const iconMap = {
   Code,
@@ -9,20 +9,24 @@ const iconMap = {
 };
 
 interface AboutSectionProps {
-  data?: typeof aboutData;
+  data?: any;
+  language?: "es" | "en";
 }
 
-export function AboutSection({ data = aboutData }: AboutSectionProps) {
+export function AboutSection({ data, language = "es" }: AboutSectionProps) {
+  const contentData = data || aboutData[language];
+  const t = uiTranslations[language].about;
+
   return (
     <div className="space-y-8 md:space-y-10">
       {/* About Me */}
       <div>
         <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-          About Me
+          {t.aboutMe}
         </h2>
         <div className="w-10 h-1 bg-accent rounded-full mb-6" />
         <div className="space-y-4 text-sm md:text-base text-muted-foreground leading-relaxed">
-          {data.description.map((paragraph, index) => (
+          {contentData.description.map((paragraph: string, index: number) => (
             <p key={index}>{paragraph}</p>
           ))}
         </div>
@@ -31,10 +35,10 @@ export function AboutSection({ data = aboutData }: AboutSectionProps) {
       {/* What I'm Doing */}
       <div>
         <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">
-          What I'm Doing
+          {t.whatIDo}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-          {data.services.map((service, index) => {
+          {contentData.services.map((service: any, index: number) => {
             const IconComponent = iconMap[service.icon as keyof typeof iconMap];
             return (
               <div

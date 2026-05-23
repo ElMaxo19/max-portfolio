@@ -1,16 +1,20 @@
 import { BookOpen, Briefcase } from "lucide-react";
-import { resumeData } from "@/lib/portfolio-data";
+import { resumeData, uiTranslations } from "@/lib/portfolio-data";
 
 interface ResumeSectionProps {
-  data?: typeof resumeData;
+  data?: any;
+  language?: "es" | "en";
 }
 
-export function ResumeSection({ data = resumeData }: ResumeSectionProps) {
+export function ResumeSection({ data, language = "es" }: ResumeSectionProps) {
+  const contentData = data || resumeData[language];
+  const t = uiTranslations[language].resume;
+
   return (
     <div className="space-y-8 md:space-y-10">
       <div>
         <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-          Resume
+          {t.resume}
         </h2>
         <div className="w-10 h-1 bg-accent rounded-full mb-6" />
       </div>
@@ -20,11 +24,11 @@ export function ResumeSection({ data = resumeData }: ResumeSectionProps) {
         <div className="flex items-center gap-2 md:gap-3 mb-6">
           <BookOpen className="w-5 h-5 md:w-6 md:h-6 text-accent" />
           <h3 className="text-xl md:text-2xl font-bold text-foreground">
-            Education
+            {t.education}
           </h3>
         </div>
         <div className="space-y-4">
-          {data.education.map((item, index) => (
+          {contentData.education.map((item: any, index: number) => (
             <div
               key={index}
               className="relative pl-5 md:pl-6 pb-6 border-l-2 border-border last:pb-0"
@@ -47,10 +51,10 @@ export function ResumeSection({ data = resumeData }: ResumeSectionProps) {
       {/* Skills */}
       <div>
         <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">
-          My Skills
+          {t.mySkills}
         </h3>
         <div className="space-y-5 md:space-y-6">
-          {data.skills.map((skill, index) => (
+          {contentData.skills.map((skill: any, index: number) => (
             <div key={index}>
               <div className="flex justify-between mb-2">
                 <span className="text-xs md:text-sm font-medium text-foreground">
@@ -62,7 +66,7 @@ export function ResumeSection({ data = resumeData }: ResumeSectionProps) {
               </div>
               <div className="h-2 bg-secondary rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-accent rounded-full transition-all duration-1000 ease-out"
+                   className="h-full bg-accent rounded-full transition-all duration-1000 ease-out"
                   style={{ width: `${skill.level}%` }}
                 />
               </div>

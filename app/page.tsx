@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ProfileSidebar, ThemeToggle, LanguageToggle } from "@/features/shared";
 import { AboutSection } from "@/features/about";
 import { ResumeSection } from "@/features/resume";
@@ -12,10 +12,40 @@ import {
   resumeData,
   portfolioData,
   contactData,
+  uiTranslations,
 } from "@/lib/portfolio-data";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("about");
+  const [language, setLanguage] = useState<"es" | "en">("es");
+
+  useEffect(() => {
+    // Initial load from localStorage
+    const savedLanguage = localStorage.getItem("language") as "es" | "en" | null;
+    if (savedLanguage) {
+      setLanguage(savedLanguage);
+    }
+
+    // Listener for language changes from LanguageToggle
+    const handleLanguageChange = () => {
+      const currentLanguage = localStorage.getItem("language") as "es" | "en" | null;
+      if (currentLanguage) {
+        setLanguage(currentLanguage);
+      }
+    };
+
+    window.addEventListener("languageChange", handleLanguageChange);
+    return () => {
+      window.removeEventListener("languageChange", handleLanguageChange);
+    };
+  }, []);
+
+  const activeProfile = profileData[language];
+  const activeAbout = aboutData[language];
+  const activeResume = resumeData[language];
+  const activePortfolio = portfolioData[language];
+  const activeContact = contactData[language];
+  const navTranslations = uiTranslations[language].nav;
 
   return (
     <div className="min-h-screen bg-background p-3 sm:p-4 md:p-6 lg:p-12">
@@ -26,7 +56,7 @@ export default function Home() {
 
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col lg:flex-row gap-3 sm:gap-4 md:gap-6">
-          <ProfileSidebar data={profileData} />
+          <ProfileSidebar data={activeProfile} language={language} />
 
           {/* Main Content */}
           <main className="flex-1 bg-card rounded-xl md:rounded-2xl border border-border overflow-hidden">
@@ -42,21 +72,23 @@ export default function Home() {
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                   }`}
                 >
-                  {section}
+                  {navTranslations[section as keyof typeof navTranslations]}
                 </button>
               ))}
             </nav>
 
             <div className="p-4 sm:p-5 md:p-6 lg:p-8">
-              {activeSection === "about" && <AboutSection data={aboutData} />}
+              {activeSection === "about" && (
+                <AboutSection data={activeAbout} language={language} />
+              )}
               {activeSection === "resume" && (
-                <ResumeSection data={resumeData} />
+                <ResumeSection data={activeResume} language={language} />
               )}
               {activeSection === "portfolio" && (
-                <PortfolioSection data={portfolioData} />
+                <PortfolioSection data={activePortfolio} language={language} />
               )}
               {activeSection === "contact" && (
-                <ContactSection data={contactData} />
+                <ContactSection data={activeContact} language={language} />
               )}
             </div>
           </main>

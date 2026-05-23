@@ -4,13 +4,17 @@ import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { sendContactEmail } from "@/app/actions/send-email";
-import { contactData } from "@/lib/portfolio-data";
+import { contactData, uiTranslations } from "@/lib/portfolio-data";
 
 interface ContactSectionProps {
-  data?: typeof contactData;
+  data?: any;
+  language?: "es" | "en";
 }
 
-export function ContactSection({ data = contactData }: ContactSectionProps) {
+export function ContactSection({ data, language = "es" }: ContactSectionProps) {
+  const contentData = data || contactData[language];
+  const t = uiTranslations[language].contact;
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -26,13 +30,13 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
       const result = await sendContactEmail(formData);
 
       if (result.success) {
-        toast.success("¡Mensaje enviado exitosamente!");
+        toast.success(t.form.successToast);
         setFormData({ name: "", email: "", message: "" });
       } else {
         toast.error(`Error 500: ${result.error}`);
       }
     } catch (error) {
-      toast.error("Error al enviar el mensaje. Intenta de nuevo.");
+      toast.error(t.form.errorToast);
       console.error("Error:", error);
     } finally {
       setIsLoading(false);
@@ -43,21 +47,21 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
     <div className="space-y-6 md:space-y-8">
       <div>
         <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-          Contact
+          {t.contact}
         </h2>
         <div className="w-10 h-1 bg-accent rounded-full mb-6" />
       </div>
 
       <div className="w-full h-64 md:h-80 rounded-xl md:rounded-2xl overflow-hidden border border-border bg-secondary">
         <iframe
-          src={data.mapEmbedUrl}
+          src={contentData.mapEmbedUrl}
           width="100%"
           height="100%"
           style={{ border: 0 }}
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Office Location"
+          title={t.officeLocation}
         />
       </div>
 
@@ -68,13 +72,13 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
           </div>
           <div className="min-w-0">
             <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">
-              Email
+              {t.email}
             </h3>
             <a
-              href={`mailto:${data.email}`}
+              href={`mailto:${contentData.email}`}
               className="text-sm md:text-base text-foreground hover:text-accent transition-colors font-medium truncate block"
             >
-              {data.email}
+              {contentData.email}
             </a>
           </div>
         </div>
@@ -85,13 +89,13 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
           </div>
           <div>
             <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">
-              Phone
+              {t.phone}
             </h3>
             <a
-              href={`tel:${data.phone.replace(/\s/g, "")}`}
+              href={`tel:${contentData.phone.replace(/\s/g, "")}`}
               className="text-sm md:text-base text-foreground hover:text-accent transition-colors font-medium"
             >
-              {data.phone}
+              {contentData.phone}
             </a>
           </div>
         </div>
@@ -102,10 +106,10 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
           </div>
           <div>
             <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">
-              Location
+              {t.location}
             </h3>
             <p className="text-sm md:text-base text-foreground font-medium">
-              {data.location}
+              {contentData.location}
             </p>
           </div>
         </div>
@@ -118,7 +122,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
               htmlFor="name"
               className="block text-sm font-medium text-foreground mb-2"
             >
-              Full Name
+              {t.form.fullName}
             </label>
             <input
               type="text"
@@ -128,7 +132,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
                 setFormData({ ...formData, name: e.target.value })
               }
               className="w-full px-4 md:px-5 py-3 md:py-3.5 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-all text-sm md:text-base"
-              placeholder="John Doe"
+              placeholder={t.form.fullNamePlaceholder}
               required
             />
           </div>
@@ -137,7 +141,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
               htmlFor="email"
               className="block text-sm font-medium text-foreground mb-2"
             >
-              Email Address
+              {t.form.emailAddress}
             </label>
             <input
               type="email"
@@ -147,7 +151,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
                 setFormData({ ...formData, email: e.target.value })
               }
               className="w-full px-4 md:px-5 py-3 md:py-3.5 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-all text-sm md:text-base"
-              placeholder="john@example.com"
+              placeholder={t.form.emailPlaceholder}
               required
             />
           </div>
@@ -158,7 +162,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
             htmlFor="message"
             className="block text-sm font-medium text-foreground mb-2"
           >
-            Message me
+            {t.form.message}
           </label>
           <textarea
             id="message"
@@ -168,7 +172,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
               setFormData({ ...formData, message: e.target.value })
             }
             className="w-full px-4 md:px-5 py-3 md:py-3.5 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-all resize-none text-sm md:text-base"
-            placeholder="Write your message here..."
+            placeholder={t.form.messagePlaceholder}
             required
           />
         </div>
@@ -181,12 +185,12 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
           {isLoading ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              Enviando...
+              {t.form.sending}
             </>
           ) : (
             <>
               <Send className="w-4 h-4" />
-              Send Message
+              {t.form.send}
             </>
           )}
         </button>

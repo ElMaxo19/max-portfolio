@@ -1,12 +1,16 @@
 import { Mail, Phone, Calendar, MapPin } from "lucide-react";
 import { Github, Twitter, Linkedin } from "lucide-react";
-import { profileData } from "@/lib/portfolio-data";
+import { profileData, uiTranslations } from "@/lib/portfolio-data";
 
 interface ProfileSidebarProps {
-  data?: typeof profileData;
+  data?: any;
+  language?: "es" | "en";
 }
 
-export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
+export function ProfileSidebar({ data, language = "es" }: ProfileSidebarProps) {
+  const sidebarData = data || profileData[language];
+  const t = uiTranslations[language].sidebar;
+
   return (
     <aside className="w-full lg:w-80 bg-card rounded-2xl border border-border p-4 md:p-6 lg:sticky lg:top-8 h-fit">
       {/* Profile Image */}
@@ -15,18 +19,18 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
           <div className="absolute inset-0 rounded-3xl bg-linear-to-br from-accent/20 via-accent/5 to-transparent animate-pulse-slow" />
           <div className="absolute inset-[2px] rounded-3xl bg-secondary overflow-hidden">
             <img
-              src={data.avatar || "/placeholder.svg"}
-              alt={data.name}
+              src={sidebarData.avatar || "/placeholder.svg"}
+              alt={sidebarData.name}
               className="w-full h-full object-cover"
             />
           </div>
         </div>
 
         <h1 className="text-xl md:text-2xl font-bold text-foreground mb-1 text-center">
-          {data.name}
+          {sidebarData.name}
         </h1>
         <p className="text-xs md:text-sm text-muted-foreground bg-secondary px-3 md:px-4 py-1 rounded-lg">
-          {data.title}
+          {sidebarData.title}
         </p>
       </div>
 
@@ -41,13 +45,13 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-muted-foreground uppercase mb-1">
-              Email
+              {t.email}
             </p>
             <a
-              href={`mailto:${data.email}`}
+              href={`mailto:${sidebarData.email}`}
               className="text-sm text-foreground hover:text-accent transition-colors break-all"
             >
-              {data.email}
+              {sidebarData.email}
             </a>
           </div>
         </div>
@@ -58,13 +62,13 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
           </div>
           <div className="flex-1">
             <p className="text-xs text-muted-foreground uppercase mb-1">
-              Phone
+              {t.phone}
             </p>
             <a
-              href={`tel:${data.phone.replace(/\s/g, "")}`}
+              href={`tel:${sidebarData.phone.replace(/\s/g, "")}`}
               className="text-sm text-foreground hover:text-accent transition-colors"
             >
-              {data.phone}
+              {sidebarData.phone}
             </a>
           </div>
         </div>
@@ -75,9 +79,9 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
           </div>
           <div className="flex-1">
             <p className="text-xs text-muted-foreground uppercase mb-1">
-              Birthday
+              {t.birthday}
             </p>
-            <p className="text-sm text-foreground">{data.birthday}</p>
+            <p className="text-sm text-foreground">{sidebarData.birthday}</p>
           </div>
         </div>
 
@@ -87,9 +91,9 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
           </div>
           <div className="flex-1">
             <p className="text-xs text-muted-foreground uppercase mb-1">
-              Location
+              {t.location}
             </p>
-            <p className="text-sm text-foreground">{data.location}</p>
+            <p className="text-sm text-foreground">{sidebarData.location}</p>
           </div>
         </div>
       </div>
@@ -97,7 +101,7 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
       {/* Social Links */}
       <div className="flex items-center justify-center gap-4 mt-4 md:mt-6 pt-4 md:pt-6 border-t border-border">
         <a
-          href={data.social.github}
+          href={sidebarData.social.github}
           target="_blank"
           rel="noopener noreferrer"
           className="w-10 h-10 rounded-lg bg-secondary hover:bg-accent hover:text-accent-foreground transition-colors flex items-center justify-center"
@@ -106,7 +110,7 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
           <Github className="w-5 h-5" />
         </a>
         <a
-          href={data.social.twitter}
+          href={sidebarData.social.twitter}
           target="_blank"
           rel="noopener noreferrer"
           className="w-10 h-10 rounded-lg bg-secondary hover:bg-accent hover:text-accent-foreground transition-colors flex items-center justify-center"
@@ -115,7 +119,7 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
           <Twitter className="w-5 h-5" />
         </a>
         <a
-          href={data.social.linkedin}
+          href={sidebarData.social.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           className="w-10 h-10 rounded-lg bg-secondary hover:bg-accent hover:text-accent-foreground transition-colors flex items-center justify-center"
