@@ -1,3 +1,5 @@
 export { ProfileSidebar } from './profile-sidebar'
 export { ThemeToggle } from './theme-toggle'
+export { LanguageToggle } from './language-toggle'
+export { ControlsBar } from './controls-bar'
 export { ThemeProvider } from './theme-provider'

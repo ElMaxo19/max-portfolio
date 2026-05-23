@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ProfileSidebar, ThemeToggle } from "@/features/shared";
+import { useLanguage } from "@/hooks/use-language";
+import { ProfileSidebar, ControlsBar } from "@/features/shared";
 import { AboutSection } from "@/features/about";
 import { ResumeSection } from "@/features/resume";
 import { PortfolioSection } from "@/features/portfolio";
 import { ContactSection } from "@/features/contact";
+import { t } from "@/lib/i18n";
 import {
   profileData,
   aboutData,
@@ -16,11 +18,12 @@ import {
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("about");
+  const { language } = useLanguage();
 
   return (
     <div className="min-h-screen bg-background p-3 sm:p-4 md:p-6 lg:p-12">
       <div className="fixed top-4 right-4 md:top-6 md:right-6 z-50">
-        <ThemeToggle />
+        <ControlsBar />
       </div>
 
       <div className="mx-auto max-w-7xl">
@@ -41,7 +44,7 @@ export default function Home() {
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                   }`}
                 >
-                  {section}
+                  {t(`nav.${section}`, language as any)}
                 </button>
               ))}
             </nav>
