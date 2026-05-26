@@ -309,7 +309,7 @@ export const uiTranslations = {
         fullNamePlaceholder: "John Doe",
         emailAddress: "Email Address",
         emailPlaceholder: "john@example.com",
-        message: "Message me",
+        message: "Message Me",
         messagePlaceholder: "Write your message here...",
         send: "Send Message",
         sending: "Sending...",

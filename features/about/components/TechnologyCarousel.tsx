@@ -12,8 +12,6 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 
-// Íconos de ejemplo (puedes cambiarlos o instalar react-icons)
-// Si no quieres usar react-icons, reemplaza los iconos por emojis o SVGs
 import {
   SiReact,
   SiNextdotjs,
@@ -35,7 +33,7 @@ export interface Technology {
 }
 
 export interface TechnologyCarouselProps {
-  technologies?: Technology[]; // opcional si no se provee, usa las de ejemplo
+  technologies?: Technology[];
   autoplayDelay?: number;
   className?: string;
   itemClassName?: string;
@@ -54,7 +52,7 @@ const defaultTechnologies: Technology[] = [
   {
     id: "1",
     name: "Html",
-    icon: <SiHtml5 className="text-[#E34F2]" />,
+    icon: <SiHtml5 className="text-[#E34F26]" />,
     color: "#E34F26",
   },
   {
@@ -125,7 +123,7 @@ export function TechnologyCarousel({
     lg: 5,
     xl: 6,
   },
-  gradientOverlay = true,
+  gradientOverlay = false,
 }: TechnologyCarouselProps) {
   const plugin = React.useRef(
     Autoplay({ delay: autoplayDelay, stopOnInteraction: true }),
@@ -153,7 +151,7 @@ export function TechnologyCarousel({
   const itemsPerViewConfig = getItemsPerView();
 
   return (
-    <div className={cn("relative w-full", className)}>
+    <div className={cn("relative w-full overflow-visible", className)}>
       <Carousel
         opts={{
           align: "start",
@@ -162,16 +160,18 @@ export function TechnologyCarousel({
           dragFree: false,
         }}
         plugins={[plugin.current]}
-        className="w-full"
+        className="w-full overflow-visible" // Añadido overflow-visible
         onMouseEnter={() => plugin.current.stop()}
         onMouseLeave={() => plugin.current.play()}
       >
-        <CarouselContent className="-ml-2 md:-ml-4">
+        <CarouselContent className="-ml-2 md:-ml-4 overflow-visible">
+          {" "}
+          {/* Añadido overflow-visible */}
           {technologies.map((tech) => (
             <CarouselItem
               key={tech.id}
               className={cn(
-                "pl-2 md:pl-4",
+                "pl-2 md:pl-4 overflow-visible", // Añadido overflow-visible
                 `basis-1/${itemsPerViewConfig.base}`,
                 itemsPerViewConfig.sm && `sm:basis-1/${itemsPerViewConfig.sm}`,
                 itemsPerViewConfig.md && `md:basis-1/${itemsPerViewConfig.md}`,
@@ -180,7 +180,8 @@ export function TechnologyCarousel({
                 itemClassName,
               )}
             >
-              <div className="group relative flex flex-col items-center justify-center p-6 rounded-lg bg-card border border-border hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:scale-105">
+              <div className="group relative flex flex-col items-center justify-center p-6 rounded-lg bg-card border border-border hover:border-accent/50 transition-all duration-300 hover:shadow-xl hover:scale-105 z-10 hover:z-20">
+                {/* z-index para que el elemento hover quede por encima */}
                 <div
                   className={cn(
                     "text-4xl mb-3 transition-transform duration-300 group-hover:scale-110",
@@ -200,8 +201,8 @@ export function TechnologyCarousel({
 
         {showControls && technologies.length > itemsPerViewConfig.base + 1 && (
           <>
-            <CarouselPrevious className="absolute left-0 -translate-x-1/2 bg-background/80 backdrop-blur-sm border-border hover:bg-accent hover:text-accent-foreground transition-all duration-300" />
-            <CarouselNext className="absolute right-0 translate-x-1/2 bg-background/80 backdrop-blur-sm border-border hover:bg-accent hover:text-accent-foreground transition-all duration-300" />
+            <CarouselPrevious className="absolute left-0 -translate-x-1/2 bg-background/80 backdrop-blur-sm border-border hover:bg-accent hover:text-accent-foreground transition-all duration-300 z-30" />
+            <CarouselNext className="absolute right-0 translate-x-1/2 bg-background/80 backdrop-blur-sm border-border hover:bg-accent hover:text-accent-foreground transition-all duration-300 z-30" />
           </>
         )}
       </Carousel>
@@ -231,11 +232,14 @@ export function TechnologyShowcase({
 }: TechnologyShowcaseProps) {
   return (
     <section className="w-full">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 overflow-visible">
+        {" "}
+        {/* Añadido overflow-visible */}
         <TechnologyCarousel
           technologies={technologies}
           autoplayDelay={autoplayDelay}
           showControls={showControls}
+          gradientOverlay={false}
         />
       </div>
     </section>

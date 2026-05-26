@@ -7,7 +7,7 @@
 :root {
   /* Improved light theme with softer colors and better contrast */
 
-  --background: oklch(0.99 0 0);
+  --background: oklch(0.9 0 0);
 
   --foreground: oklch(0.15 0 0);
 
