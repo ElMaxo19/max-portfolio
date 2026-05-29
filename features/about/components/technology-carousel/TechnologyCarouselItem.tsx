@@ -31,7 +31,7 @@ export function TechnologyCarouselItem({
         itemClassName,
       )}
     >
-      <div className="group relative flex flex-col items-center justify-center p-6 rounded-lg bg-card border border-border hover:border-accent/50 transition-all duration-300 hover:shadow-xl hover:scale-105 z-10 hover:z-20">
+      <div className="bg-secondary group relative flex flex-col items-center justify-center p-6 rounded-lg border border-border hover:border-accent/50 transition-all duration-300 hover:shadow-xl hover:scale-105 z-10 hover:z-20">
         <div
           className={cn(
             "text-4xl mb-3 transition-transform duration-300 group-hover:scale-110",

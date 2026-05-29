@@ -2,7 +2,7 @@ export const profileData = {
   en: {
     name: "Maximiliano González",
     title: "Full-Stack Developer",
-    avatar: "/professional-developer-avatar.png",
+    avatar: "/professional-developer-avatar.jpeg",
     email: "maxgonvene1@gmail.com",
     phone: "+58 412-8583619",
     birthday: "May 19, 2004",
@@ -15,14 +15,14 @@ export const profileData = {
   es: {
     name: "Maximiliano González",
     title: "Desarrollador Full-Stack",
-    avatar: "/professional-developer-avatar.png",
+    avatar: "/professional-developer-avatar.jpeg",
     email: "maxgonvene1@gmail.com",
     phone: "+58 412-8583619",
     birthday: "19 de Mayo, 2004",
     location: "Anaco, Anzoátegui, VNZLA",
     social: {
       github: "https://github.com/ElMaxo19",
-      linkedin: "https://www.linkedin.com/",
+      linkedin: "www.linkedin.com/in/maximiliano-gonzález-34b871339",
     },
   },
 };
@@ -30,7 +30,8 @@ export const profileData = {
 export const aboutData = {
   en: {
     description: [
-      "Hi I’m Max, a Computer Engineering student in Anaco and a developer specializing in Javascript Web Development My approach balances a strong eye for visual design with the technical capacity to build complex business logic, ensuring that every engaging interface runs on a solid and efficient software architecture.",
+      "Hi I’m Max, a Computer Engineering student in Anaco and a developer specializing in Javascript Web Development.",
+      "My approach balances a strong eye for visual design with the technical capacity to build complex business logic, ensuring that every engaging interface runs on a solid and efficient software architecture.",
       "I leverage AI as a productivity tool, but my work is driven by my own technical judgment and a constant commitment to refining my code. I bring strong interpersonal skills to teamwork, focusing on delivering real value and high-quality solutions as I evolve with every challenge toward a Fullstack role.",
     ],
     services: [
@@ -92,7 +93,8 @@ export const aboutData = {
   },
   es: {
     description: [
-      "Hola, soy Max, estudiante de Ingeniería Informatica en Anaco y desarrollador especializado en desarrollo web con Javascript. Mi enfoque equilibra una gran atención al diseño visual con la capacidad técnica para construir lógica de negocio compleja, asegurando que cada interfaz atractiva se ejecute sobre una arquitectura de software sólida y eficiente.",
+      "Hola, soy Max, estudiante de Ingeniería Informatica en Anaco y desarrollador especializado en desarrollo web con Javascript.",
+      "Mi enfoque equilibra una gran atención al diseño visual con la capacidad técnica para construir lógica de negocio compleja, asegurando que cada interfaz atractiva se ejecute sobre una arquitectura de software sólida y eficiente.",
       "Aprovecho la IA como una herramienta de productividad, pero mi trabajo se impulsa por mi propio criterio técnico y un compromiso constante con el perfeccionamiento de mi código. Aporto sólidas habilidades al trabajo en equipo, me enfoco en entregar valor real y soluciones de alta calidad mientras evoluciono con cada desafío hacia un rol Fullstack.",
     ],
     services: [
@@ -334,7 +336,7 @@ export const uiTranslations = {
     about: {
       aboutMe: "Sobre Mí",
       myTechnologies: "Mis Tecnologías",
-      whatIDo: "Lo Que Hago",
+      whatIDo: "Que Ofrezco",
     },
     resume: {
       resume: "Trayectoria",

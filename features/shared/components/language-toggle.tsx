@@ -26,7 +26,7 @@ export function LanguageToggle() {
   return (
     <button
       onClick={toggleLanguage}
-      className="w-12 h-12 rounded-xl bg-card border border-border flex flex-col items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all duration-300 shadow-lg group select-none hover:cursor-pointer"
+      className="bg-secondary w-12 h-12 rounded-xl border border-border flex flex-col items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all duration-300 shadow-lg group select-none hover:cursor-pointer"
       aria-label="Toggle language"
     >
       <span className="font-bold text-[10px] tracking-wider text-accent">

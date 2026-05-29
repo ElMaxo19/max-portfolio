@@ -1,4 +1,3 @@
-import { BookOpen, Briefcase } from "lucide-react";
 import { resumeData, uiTranslations } from "@/lib/portfolio-data";
 
 interface ResumeSectionProps {
@@ -22,8 +21,7 @@ export function ResumeSection({ data, language = "es" }: ResumeSectionProps) {
       {/* Education */}
       <div>
         <div className="flex items-center gap-2 md:gap-3 mb-6">
-          <BookOpen className="w-5 h-5 md:w-6 md:h-6 text-accent" />
-          <h3 className="text-xl md:text-2xl font-bold text-foreground">
+          <h3 className="md:ml-4 text-xl md:text-2xl font-bold text-foreground">
             {t.education}
           </h3>
         </div>
@@ -31,10 +29,9 @@ export function ResumeSection({ data, language = "es" }: ResumeSectionProps) {
           {contentData.education.map((item: any, index: number) => (
             <div
               key={index}
-              className="relative pl-5 md:pl-6 pb-6 border-l-2 border-border last:pb-0"
+              className="bg-secondary p-4 md:p-6 rounded-2xl border-border"
             >
-              <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-accent" />
-              <h4 className="text-base md:text-lg font-semibold text-foreground mb-2">
+              <h4 className="rounded-2xl text-base md:text-lg font-semibold text-foreground mb-2">
                 {item.title}
               </h4>
               <p className="text-xs md:text-sm text-accent mb-2">
@@ -50,13 +47,13 @@ export function ResumeSection({ data, language = "es" }: ResumeSectionProps) {
 
       {/* Skills */}
       <div>
-        <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">
+        <h3 className="md:ml-4 text-xl md:text-2xl font-bold text-foreground mb-6">
           {t.mySkills}
         </h3>
         <div className="space-y-5 md:space-y-6">
           {contentData.skills.map((skill: any, index: number) => (
             <div key={index}>
-              <div className="flex justify-between mb-2">
+              <div className="flex justify-between mb-2 bg-secondary p-4 rounded-2xl">
                 <span className="text-xs md:text-sm font-medium text-foreground">
                   {skill.name}
                 </span>
@@ -66,7 +63,7 @@ export function ResumeSection({ data, language = "es" }: ResumeSectionProps) {
               </div>
               <div className="h-2 bg-secondary rounded-full overflow-hidden">
                 <div
-                   className="h-full bg-accent rounded-full transition-all duration-1000 ease-out"
+                  className="ml-1 h-full bg-accent rounded-full transition-all duration-1000 ease-out"
                   style={{ width: `${skill.level}%` }}
                 />
               </div>

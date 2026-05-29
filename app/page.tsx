@@ -63,9 +63,9 @@ export default function Home() {
           <ProfileSidebar data={activeProfile} language={language} />
 
           {/* Main Content */}
-          <main className="flex-1 bg-card rounded-xl md:rounded-2xl border border-border overflow-hidden">
+          <main className="flex-1 bg-card rounded-xl md:rounded-2xl border border-border overflow-hidden shadow-lg">
             {/* Navigation */}
-            <nav className="flex gap-1 sm:gap-2 md:gap-4 p-3 sm:p-4 md:p-6 border-b border-border overflow-x-auto scrollbar-hide">
+            <nav className="flex bg-secondary gap-1 sm:gap-2 md:gap-4 p-3 sm:p-4 md:p-6 border-b border-border overflow-x-auto scrollbar-hide shadow">
               {["about", "resume", "portfolio", "contact"].map((section) => (
                 <button
                   key={section}
@@ -73,7 +73,7 @@ export default function Home() {
                   className={`hover:cursor-pointer px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium capitalize transition-colors whitespace-nowrap shrink-0 ${
                     activeSection === section
                       ? "text-foreground bg-accent/10"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {navTranslations[section as keyof typeof navTranslations]}

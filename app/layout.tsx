@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import { Boldonse } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/features/shared";
-import "./globals.css";
+import "@/app/globals.css";
 
 const poppins = Poppins({
   subsets: ["latin"],
